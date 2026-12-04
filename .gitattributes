@@ -1,22 +1,6 @@
 # Set default behavior to automatically normalize line endings
 * text=auto eol=lf
 
-# Explicitly declare text files you want to always be normalized and converted
-# to LF line endings on checkout
-*.md text eol=lf
-*.txt text eol=lf
-*.js text eol=lf
-*.json text eol=lf
-*.yml text eol=lf
-*.yaml text eol=lf
-*.html text eol=lf
-*.css text eol=lf
-
-# Declare files that will always have LF line endings on checkout
-*.sh text eol=lf
-.gitignore text eol=lf
-.gitattributes text eol=lf
-
 # Denote all files that are truly binary and should not be modified
 *.png binary
 *.jpg binary
@@ -28,8 +12,6 @@
 *.woff2 binary
 *.ttf binary
 *.eot binary
-# Pagefind search index files (compressed binary)
-*.pagefind binary
-*.pf_fragment binary
-*.pf_index binary
-*.pf_meta binary
+
+# Pagefind search index: generated, keep out of diffs
+site/pagefind/** binary linguist-generated

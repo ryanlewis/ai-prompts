@@ -17,7 +17,7 @@ Static site for <https://prompts.rlew.io>. `site/` is committed plain HTML/CSS/J
 - `site/n/`: content pages; `site/search/`, `site/tags/`: search and tags pages; `site/404.html`.
 - `site/app.js`, `site/app.red.css`: the eleventy-notes bundle (Alpine.js). Treat as vendored.
 - `site/index.json`: URL-to-title map used by bookmarks.
-- `site/pagefind/`: Pagefind search index. After changing page content, run `rm -rf site/pagefind && npx pagefind@1.6.0 --site site` and commit the result.
+- `site/pagefind/`: Pagefind search index. Regenerate it after changing page content (command in `README.md`).
 
 See `README.md` for how to add a page.
 
