@@ -1,174 +1,32 @@
 # AI Prompts
 
-This repository contains an Obsidian notes vault with AI prompts and documentation, configured to generate a static website using [Eleventy](https://www.11ty.dev/) and the [eleventy-notes](https://github.com/rothsandro/eleventy-notes) starter template.
+The static site behind <https://prompts.rlew.io>: an archived collection of AI prompt guides.
 
-## Overview
+## How it is served
 
-This project combines the power of Obsidian for note-taking with Eleventy's static site generation capabilities, providing:
+Cloudflare Pages serves the `site/` folder as it is. There is no build step and no dependencies. Every URL maps to a file in `site/` (for example, `/n/guides/tips/` is `site/n/guides/tips/index.html`).
 
-- **Local Editing**: Use Obsidian to edit and manage your notes locally
-- **Static Site Output**: Automatically generate a beautiful, searchable website from your notes
-- **Wikilinks Support**: Internal linking using `[[Note Name]]` syntax
-- **Organised Content**: Separate sections for different types of content (prompts, documentation, etc.)
-- **Version Control**: Full Git integration for tracking changes
-
-## Project Structure
-
-```
-/
-├── .app/                    # Eleventy-notes core application files
-├── .plans/                  # Planning and setup documentation
-├── prompts/                 # AI prompt collection
-├── public/                  # Static assets (images, etc.)
-├── _site/                   # Generated static site (git-ignored)
-├── README.md               # This file (also serves as the site landing page)
-└── [other notes].md        # Additional documentation and notes
-```
-
-## Quick Start
-
-### Prerequisites
-
-- Node.js 16+ and npm
-- Git
-- Obsidian (optional, for enhanced editing experience)
-
-### Setup
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/ryanlewis/ai-prompts.git
-   cd ai-prompts
-   ```
-
-2. **Install dependencies**
-   ```bash
-   cd .app
-   npm install
-   cd ..
-   ```
-
-3. **Start the development server**
-   ```bash
-   npm start
-   ```
-
-4. **View your site**
-   Open http://localhost:8080 in your browser
-
-### Building for Production
+To preview locally:
 
 ```bash
-npm run build
+python3 -m http.server -d site
 ```
 
-The static site will be generated in the `_site` directory.
+Then open <http://localhost:8000>.
 
-## Configuration
+## Editing
 
-### Site Settings
+Edit the HTML files in `site/` by hand and commit. Pushing to `main` deploys.
 
-Edit `app.mjs` to customize:
-- Site title and description
-- Theme colors
-- Sidebar navigation
-- External links
+Each page carries its own copy of the header, sidebar and footer. A change to shared parts, such as a sidebar link, has to be made in every `index.html` (and `404.html`).
 
-### Content Organization
+### Adding a page
 
-- **Main Notes**: Place markdown files in the root directory or organize in folders
-- **Prompts**: Add AI prompts to the `prompts/` directory
-- **Assets**: Store images and other static files in `public/`
+1. Copy an existing page, for example `site/n/guides/tips/index.html`, to `site/n/<path>/index.html`, and replace the title and the content inside `<div class="page" data-pagefind-body ...>`.
+2. Add a link to the sidebar in every page. The "Documentation" links are the `<a href="/n/guides/...">` items in the sidebar `<nav>`.
+3. Add the page's URL and title to `site/index.json`. The bookmarks feature reads titles from it.
+4. Rebuild the search index. Search uses [Pagefind](https://pagefind.app/); its index lives in `site/pagefind/` and does not update itself. Regenerate it with `rm -rf site/pagefind && npx pagefind@1.6.0 --site site` (needs Node.js; nothing is installed in the repo) and commit `site/pagefind/`.
 
-## Features
+## History
 
-### Wikilinks & Navigation
-- Use `[[Note Name]]` to link between notes
-- Automatic backlinks show which notes reference the current page
-- Hierarchical sidebar navigation with collapsible sections
-
-### Search
-- Full-text search across all notes
-- Instant results as you type
-- Works offline once the site is loaded
-
-### Themes
-- Multiple color schemes available
-- Light/dark mode support
-- Responsive design for mobile devices
-
-## Writing Notes
-
-### Markdown Support
-- Standard Markdown syntax
-- Code blocks with syntax highlighting
-- Tables, lists, and blockquotes
-- Task lists with checkboxes
-
-### Frontmatter Options
-```yaml
----
-title: Custom Page Title
-tags: [tag1, tag2]
-date: 2024-01-01
----
-```
-
-### Special Features
-- Callout blocks for important information
-- Mermaid diagram support
-- Math equations with KaTeX
-
-## Deployment
-
-The generated site can be deployed to:
-- GitHub Pages
-- Netlify
-- Vercel
-- Cloudflare Pages
-- Any static hosting service
-
-See `.plans/00-SETUP.md` for detailed deployment instructions.
-
-## Development
-
-### Available Scripts
-
-- `npm start` - Start development server with live reload
-- `npm run build` - Build production site
-- `npm run clean` - Clean build artifacts
-
-### Customization
-
-- **Styles**: Add custom CSS to `public/custom.css`
-- **JavaScript**: Add functionality in `public/custom.js`
-- **Templates**: Modify layouts in `.app/_layouts/`
-
-## Troubleshooting
-
-### Common Issues
-
-1. **Build Errors**: Ensure Node.js 16+ is installed
-2. **Missing Notes**: Check file paths and wikilink syntax
-3. **Search Not Working**: Only available in production build
-
-If you encounter other issues, please [create an issue](https://github.com/ryanlewis/ai-prompts/issues) on GitHub.
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
-
-## License
-
-This project uses the [eleventy-notes](https://github.com/rothsandro/eleventy-notes) template by Sandro Roth, which is licensed under the MIT License. Your content remains your own.
-
-## Resources
-
-- [Claude Code](https://claude.ai/code) - AI coding assistant by Anthropic
-- [Eleventy Documentation](https://www.11ty.dev/docs/)
-- [Eleventy Notes Documentation](https://eleventy-notes.sandroroth.com)
-- [Obsidian](https://obsidian.md/)
-- [Markdown Guide](https://www.markdownguide.org/)
+The site was built with [Eleventy](https://www.11ty.dev/) and the [eleventy-notes](https://github.com/rothsandro/eleventy-notes) template by Sandro Roth (MIT). The Markdown sources and build tooling are in the git history before the switch to plain HTML.

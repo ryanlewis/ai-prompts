@@ -11,9 +11,6 @@
 *.yaml text eol=lf
 *.html text eol=lf
 *.css text eol=lf
-*.scss text eol=lf
-*.njk text eol=lf
-*.mjs text eol=lf
 
 # Declare files that will always have LF line endings on checkout
 *.sh text eol=lf
@@ -31,3 +28,8 @@
 *.woff2 binary
 *.ttf binary
 *.eot binary
+# Pagefind search index files (compressed binary)
+*.pagefind binary
+*.pf_fragment binary
+*.pf_index binary
+*.pf_meta binary
