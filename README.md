@@ -22,7 +22,12 @@ Each page carries its own copy of the header, sidebar and footer. A change to sh
 
 ### Adding a page
 
-1. Copy an existing page, for example `site/n/guides/tips/index.html`, to `site/n/<path>/index.html`, and replace the title and the content inside `<div class="page" data-pagefind-body ...>`.
+1. Copy an existing page, for example `site/n/guides/tips/index.html`, to `site/n/<path>/index.html`, then replace its per-page parts:
+   - `<title>` and `<meta name="description">` in the `<head>`
+   - the `<h1 class="page__title">` heading and the article content inside `<div class="page" data-pagefind-body ...>`
+   - the table of contents (`<div class="toc">`), which lists the page's headings
+   - the previous/next links (`<div class="page-nav">`)
+   - which sidebar link carries `aria-current=page`
 2. Add a link to the sidebar in every page. The "Documentation" links are the `<a href="/n/guides/...">` items in the sidebar `<nav>`.
 3. Add the page's URL and title to `site/index.json`. The bookmarks feature reads titles from it.
 4. Rebuild the search index. Search uses [Pagefind](https://pagefind.app/); its index lives in `site/pagefind/` and does not update itself. Regenerate it with `rm -rf site/pagefind && npx pagefind@1.6.0 --site site` (needs Node.js; nothing is installed in the repo) and commit `site/pagefind/`.
